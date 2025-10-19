@@ -1,15 +1,7 @@
 import { createServerClient } from '@supabase/ssr';
 import { cookies } from 'next/headers';
+import { type User } from '@supabase/supabase-js';
 import { redirect } from 'next/navigation';
-
-export interface User {
-  id: string;
-  email?: string;
-  user_metadata?: {
-    name?: string;
-    avatar_url?: string;
-  };
-}
 
 export interface Session {
   user: User | null;

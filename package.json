@@ -11,6 +11,7 @@
     "@google/generative-ai": "^0.24.1",
     "@microsoft/tiktokenizer": "^1.0.10",
     "@qdrant/js-client-rest": "^1.15.1",
+    "@stripe/stripe-js": "^4.8.0",
     "@supabase/ssr": "^0.7.0",
     "@supabase/supabase-js": "^2.58.0",
     "googleapis": "^159.0.0",
@@ -22,6 +23,7 @@
     "prettier-plugin-tailwindcss": "^0.6.14",
     "react": "19.1.0",
     "react-dom": "19.1.0",
+    "stripe": "^17.3.1",
     "uuid": "^13.0.0"
   },
   "devDependencies": {
