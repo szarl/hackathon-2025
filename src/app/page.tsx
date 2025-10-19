@@ -44,6 +44,11 @@ export default function Home() {
             </div>
           </Link>
         </div>
+        <div className='mt-[8px] text-center'>
+          <Link href='/pricing' className='text-[14px] tracking-[-0.1504px] text-[#2a7f62] underline'>
+            View pricing and plans
+          </Link>
+        </div>
       </div>
     </div>
   );

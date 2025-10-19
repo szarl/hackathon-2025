@@ -9,7 +9,7 @@ export async function middleware(request: NextRequest) {
   const response = await updateSession(request);
 
   // Define public routes that should never be protected
-  const publicTopLevelRoutes = new Set(['', 'auth']);
+  const publicTopLevelRoutes = new Set(['', 'auth', 'pricing']);
 
   // Skip protection for API and Next internals (handled by matcher too), and the root landing page/auth flows
   const pathSegments = pathname.split('/').filter(Boolean);
