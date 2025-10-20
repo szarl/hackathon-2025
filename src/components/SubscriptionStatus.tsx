@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { supabase } from '@/services/supabase/client';
-import SubscriptionUpgradeModal from './SubscriptionUpgradeModal';
+import SubscriptionUpgradeModal from '@/components/SubscriptionUpgradeModal';
 
 interface SubscriptionPlan {
   id: string;
@@ -19,7 +19,7 @@ interface UserSubscription {
   status: string;
   current_period_end: string;
   cancel_at_period_end: boolean;
-  subscription_plans: SubscriptionPlan;
+  subscription_plans: SubscriptionPlan | SubscriptionPlan[];
 }
 
 interface UserUsage {
@@ -165,7 +165,9 @@ export default function SubscriptionStatus({ userId }: SubscriptionStatusProps) 
     );
   }
 
-  const plan = subscription?.subscription_plans;
+  const plan = Array.isArray(subscription?.subscription_plans)
+    ? subscription?.subscription_plans[0]
+    : subscription?.subscription_plans;
   const isFree = plan?.name === 'free';
   const isStandard = plan?.name === 'standard';
   const isFamily = plan?.name === 'family';
